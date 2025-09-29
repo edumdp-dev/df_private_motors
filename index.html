@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&F Private Motors</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET E VARIÁVEIS GLOBAIS --- */
+        :root {
+            --azul-corporativo: #0A2B4C;
+            --branco: #FFFFFF;
+            --cinza-claro: #f4f4f4;
+            --font-titulo: 'Playfair Display', serif;
+            --font-texto: 'Poppins', sans-serif; /* Alterado para Poppins */
+            --container-width: 1140px;
+            --header-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-texto);
+            background-color: var(--branco);
+            color: #333;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- UTILITÁRIOS E ESTRUTURA --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-titulo);
+            color: var(--azul-corporativo);
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        p {
+            font-size: 1.1rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-family: var(--font-texto);
+            font-weight: 500; /* Ajustado para Poppins */
+            text-decoration: none;
+            color: var(--azul-corporativo);
+            border: 2px solid var(--azul-corporativo);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background-color: transparent;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--azul-corporativo);
+            color: var(--branco);
+        }
+
+        /* --- 1. HEADER (CABEÇALHO FIXO) --- */
+        #main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+            transform: translateY(-100%);
+            transition: transform 0.4s ease-out;
+        }
+        
+        #main-header.visible {
+            transform: translateY(0);
+        }
+
+        .logo svg {
+            height: 40px; /* Mantém a altura da logo SVG */
+            width: auto;
+        }
+        
+        #main-header nav a {
+            font-family: var(--font-texto);
+            font-weight: 500; /* Ajustado para Poppins */
+            color: var(--azul-corporativo);
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 10px;
+            transition: color 0.3s;
+        }
+        
+        #main-header nav a:hover {
+            color: #55799c;
+        }
+        
+        /* --- 2. SEÇÃO DE ABERTURA (HERO) --- */
+        #abertura {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--branco);
+            background: linear-gradient(rgba(10, 43, 76, 0.5), rgba(10, 43, 76, 0.7)), url('https://images.unsplash.com/photo-1554223237-263a25805723?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        #abertura h1 {
+            color: var(--branco);
+            margin-bottom: 1rem;
+        }
+        
+        #abertura .subtitulo {
+            font-family: var(--font-texto);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            color: rgba(255,255,255,0.8);
+            font-weight: 300; /* Poppins light */
+        }
+
+        .discover-link {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: 300;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .discover-link:hover {
+            background-color: var(--branco);
+            color: var(--azul-corporativo);
+        }
+
+        /* --- 3. O MANIFESTO --- */
+        #manifesto {
+            background-color: var(--branco);
+        }
+
+        #manifesto .container {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        /* --- 4. O ECOSSISTEMA --- */
+        #ecossistema {
+            background-color: var(--cinza-claro);
+        }
+        
+        .ecosystem-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .ecosystem-column {
+            flex: 1;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .ecosystem-column .icon {
+            color: var(--azul-corporativo);
+            width: 50px;
+            height: 50px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .ecosystem-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .ecosystem-column p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* --- 5. O CLUBE --- */
+        #clube .container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        
+        .clube-quote, .clube-text {
+            flex: 1;
+        }
+        
+        .clube-quote blockquote {
+            font-family: var(--font-titulo);
+            font-size: 2.2rem;
+            line-height: 1.4;
+            color: var(--azul-corporativo);
+            border-left: 3px solid var(--azul-corporativo);
+            padding-left: 2rem;
+            margin: 0;
+        }
+
+        /* --- 6. ACERVO PRIVADO (GALERIA/CARROSSEL) --- */
+        #acervo {
+             background-color: var(--cinza-claro);
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1000px; /* Largura máxima do carrossel */
+            margin: 4rem auto 0 auto;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: fit-content; /* Para que o flex container se ajuste ao conteúdo */
+        }
+        
+        .carousel-item {
+            min-width: 100%; /* Cada item ocupa a largura total do container */
+            height: 450px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        
+        .carousel-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 43, 76, 0.9), transparent);
+            color: var(--branco);
+            padding: 40px 20px 20px 20px;
+            text-align: left;
+        }
+
+        .carousel-item .overlay h4 {
+            font-family: var(--font-titulo);
+            font-size: 1.4rem;
+            margin: 0;
+            color: var(--branco);
+        }
+
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(10, 43, 76, 0.7);
+            color: var(--branco);
+            border: none;
+            padding: 15px 10px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 10;
+            transition: background-color 0.3s ease;
+        }
+
+        .carousel-button:hover {
+            background-color: var(--azul-corporativo);
+        }
+
+        .carousel-button.prev {
+            left: 0;
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        .carousel-button.next {
+            right: 0;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+        }
+        
+        .acervo-disclaimer {
+            text-align: center;
+            margin-top: 2rem;
+            font-style: italic;
+            color: #666;
+        }
+        
+        /* --- 7. A EXPERIMENTAÇÃO (SIMULADOR) --- */
+        #simulador {
+            background-color: var(--branco);
+            text-align: center;
+        }
+        
+        #simulador .container {
+             max-width: 800px;
+        }
+        
+        #simulador .btn {
+            margin-top: 2rem;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+        }
+        
+        /* --- 8. O CONVITE (CONTATO) --- */
+        #convite {
+            background-color: var(--azul-corporativo);
+            color: var(--branco);
+        }
+        
+        #convite h2 {
+            color: var(--branco);
+        }
+        
+        #convite .container {
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .contact-form {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background-color: transparent;
+            border-radius: 5px;
+            color: var(--branco);
+            font-family: var(--font-texto);
+            font-size: 1rem;
+        }
+        
+        .contact-form input::placeholder, .contact-form textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--branco);
+        }
+        
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .contact-form .btn {
+            background-color: var(--branco);
+            color: var(--azul-corporativo);
+            border-color: var(--branco);
+            align-self: center;
+            width: 50%;
+            max-width: 250px;
+        }
+        
+        .contact-form .btn:hover {
+            background-color: transparent;
+            color: var(--branco);
+        }
+        
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2rem; }
+            
+            #clube .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .clube-quote blockquote {
+                border-left: none;
+                border-top: 3px solid var(--azul-corporativo);
+                padding-left: 0;
+                padding-top: 2rem;
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section { padding: 80px 0; }
+            h1 { font-size: 2.2rem; }
+            
+            #main-header {
+                padding: 0 1rem;
+            }
+            
+            .ecosystem-grid {
+                flex-direction: column;
+            }
+            
+            .carousel-item {
+                height: 350px; /* Ajuste para telas menores */
+            }
+            
+            .contact-form .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo">
+             <svg xmlns="http://www.w3.org/2000/svg" width="130" height="40" viewBox="0 0 130 40">
+              <text x="0" y="30" font-family="'Playfair Display', serif" font-size="20" fill="#0A2B4C" font-weight="700">D&F Motors</text>
+            </svg>
+        </div>
+        <nav>
+            <a href="#simulador">Simulador</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="abertura">
+            <div class="hero-content">
+                <h1>O luxo supremo não é ter. É pertencer.</h1>
+                <p class="subtitulo">Fujita & De Paula Private Motors</p>
+                <a href="#manifesto" class="discover-link">Descubra</a>
+            </div>
+        </section>
+
+        <section id="manifesto">
+            <div class="container">
+                <h2>Curadoria Automotiva Privada.</h2>
+                <p>A Fujita & De Paula Private Motors transcende o conceito de concessionária. Atuamos como seus conselheiros particulares no universo dos automóveis de exceção. Nossa missão não é vender carros, mas construir legados, conectando conhecedores a exemplares de pura paixão e valor histórico.</p>
+            </div>
+        </section>
+
+        <section id="ecossistema">
+            <div class="container">
+                <h2 class="text-center">Um Ecossistema de Confiança</h2>
+                <div class="ecosystem-grid">
+                    <div class="ecosystem-column">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                        <h3>Curadoria e Acesso Privado</h3>
+                        <p>Localizamos e selecionamos veículos extraordinários, muitas vezes antes de chegarem ao mercado aberto.</p>
+                    </div>
+                    <div class="ecosystem-column">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.6-3.751A11.959 11.959 0 0112 2.724z" />
+                        </svg>
+                        <h3>Concierge e Consultoria 360°</h3>
+                        <p>Gerenciamos cada detalhe, da aquisição à logística e manutenção, com total discrição e eficiência.</p>
+                    </div>
+                    <div class="ecosystem-column">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                        </svg>
+                        <h3>Círculo e Relacionamento</h3>
+                        <p>Conectamos entusiastas com paixões similares, criando uma rede de confiança e oportunidades únicas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clube">
+            <div class="container">
+                <div class="clube-quote">
+                    <blockquote>"O carro é o convite. A experiência é o destino."</blockquote>
+                </div>
+                <div class="clube-text">
+                    <p>O D&F Private Club é o coração do nosso ecossistema. Um círculo restrito de clientes e amigos, criado para conectar indivíduos que compartilham a mesma paixão pela excelência automotiva, proporcionando acesso a eventos exclusivos, lançamentos privados e experiências automobilísticas inesquecíveis.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="acervo">
+            <div class="container">
+                <h2 class="text-center">Exemplares de Nossa Curadoria</h2>
+                <div class="carousel-container">
+                    <div class="carousel-inner" id="gallery-carousel-inner">
+                        <div class="carousel-item">
+                            <img src="Ferrari 250 GTO, 1962.jpg" alt="Ferrari 250 GTO, 1962">
+                            <div class="overlay"><h4>Ferrari 250 GTO, 1962</h4></div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="Porsche 911 Singer, 2021.jpeg" alt="Porsche 911 Singer, 2021">
+                            <div class="overlay"><h4>Porsche 911 Singer, 2021</h4></div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="Mercedes-Benz 300 SL, 1955.jpeg" alt="Mercedes-Benz 300 SL, 1955">
+                            <div class="overlay"><h4>Mercedes-Benz 300 SL, 1955</h4></div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="Jaguar E-Type, 1961.jpeg" alt="Jaguar E-Type, 1961">
+                            <div class="overlay"><h4>Jaguar E-Type, 1961</h4></div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="Lamborghini Miura, 1969.jpeg" alt="Lamborghini Miura, 1969">
+                            <div class="overlay"><h4>Lamborghini Miura, 1969</h4></div>
+                        </div>
+                    </div>
+                    <button class="carousel-button prev" id="carousel-prev">&#10094;</button>
+                    <button class="carousel-button next" id="carousel-next">&#10095;</button>
+                </div>
+                <p class="acervo-disclaimer">O acervo apresentado é uma representação do nosso nível de curadoria. O portfólio atual é disponibilizado exclusivamente sob consulta.</p>
+            </div>
+        </section>
+        
+        <section id="simulador">
+            <div class="container">
+                <h2>Sua Visão, Nossa Realidade</h2>
+                <p>Acreditamos que cada automóvel é uma extensão da identidade de seu proprietário. Para iniciar essa jornada, convidamo-lo a interagir com nossa ferramenta de simulação. Um espaço exclusivo para visualizar, refinar e dar forma ao seu próximo exemplar.</p>
+                <a href="https://ai.studio/apps/drive/1axFMhALOlunENfCd0MOSM95AL35IDhGY" class="btn">INICIAR SIMULADOR</a>
+            </div>
+        </section>
+        
+        <section id="convite">
+            <div class="container">
+                <h2>Inicie uma Conversa</h2>
+                <p>Para discutir seus interesses automotivos com a discrição e a expertise que eles merecem, por favor, preencha o formulário abaixo. Um dos sócios, Sr. Fujita ou Sr. De Paula, entrará em contato pessoalmente.</p>
+                <form class="contact-form" action="#" method="POST">
+                    <input type="text" name="name" placeholder="Nome" required>
+                    <input type="text" name="contact" placeholder="Email ou Telefone" required>
+                    <textarea name="message" placeholder="Mensagem (opcional)"></textarea>
+                    <button type="submit" class="btn">Enviar Solicitação</button>
+                </form>
+            </div>
+        </section>
+        
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- FUNCIONALIDADE 1: HEADER FIXO VISÍVEL APÓS ROLAGEM ---
+            const header = document.getElementById('main-header');
+            const heroSection = document.getElementById('abertura');
+            
+            const observerOptions = {
+                root: null, // observa em relação ao viewport
+                rootMargin: '0px',
+                threshold: 0.1 // Gatilho quando 10% da seção hero não está mais visível
+            };
+
+            const headerObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        header.classList.add('visible');
+                    } else {
+                        header.classList.remove('visible');
+                    }
+                });
+            }, observerOptions);
+
+            if(heroSection) {
+                headerObserver.observe(heroSection);
+            }
+            
+
+            // --- FUNCIONALIDADE 2: ROLAGEM SUAVE PARA ÂNCORAS INTERNAS ---
+            const internalLinks = document.querySelectorAll('a[href^="#"]');
+
+            internalLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        const headerOffset = document.getElementById('main-header').offsetHeight;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // --- FUNCIONALIDADE 3: CARROSSEL DE IMAGENS ---
+            const carouselInner = document.getElementById('gallery-carousel-inner');
+            const carouselItems = document.querySelectorAll('.carousel-item');
+            const prevButton = document.getElementById('carousel-prev');
+            const nextButton = document.getElementById('carousel-next');
+
+            let currentIndex = 0;
+            const itemWidth = carouselItems[0].clientWidth; // Largura de um item do carrossel
+
+            function updateCarousel() {
+                // Calcula a translação necessária para mostrar o item atual
+                carouselInner.style.transform = `translateX(${-currentIndex * itemWidth}px)`;
+            }
+
+            prevButton.addEventListener('click', () => {
+                currentIndex = (currentIndex > 0) ? currentIndex - 1 : carouselItems.length - 1;
+                updateCarousel();
+            });
+
+            nextButton.addEventListener('click', () => {
+                currentIndex = (currentIndex < carouselItems.length - 1) ? currentIndex + 1 : 0;
+                updateCarousel();
+            });
+
+            // Ajusta o carrossel em caso de redimensionamento da janela
+            window.addEventListener('resize', () => {
+                // Recalcula itemWidth para garantir responsividade
+                const newItemWidth = carouselItems[0].clientWidth; 
+                // Atualiza o carrossel com a nova largura
+                carouselInner.style.transform = `translateX(${-currentIndex * newItemWidth}px)`;
+            });
+
+            // Opcional: Auto-play do carrossel
+            // setInterval(() => {
+            //     currentIndex = (currentIndex < carouselItems.length - 1) ? currentIndex + 1 : 0;
+            //     updateCarousel();
+            // }, 5000); // Muda a cada 5 segundos
+
+        });
+    </script>
+
+</body>
+</html>
